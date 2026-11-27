@@ -1,0 +1,35 @@
+# Nomo's Corner
+
+A small, whimsical portfolio for Soumik Ghose's browser games and experiments. Built as a dependency-free static site with original animated SVG thumbnails, responsive layouts, keyboard-accessible interactions, reduced-motion support, and a persistent day/night theme.
+
+## Included projects
+
+- **Ironhold — The Last Bastion**: https://nomoshkar.github.io/island-tower-defense-web/
+- **Little Web Hero**: https://nomoshkar.github.io/little-web-hero-web/
+- **Super Wonder Bros**: https://nomoshkar.github.io/wonder-bros-web/
+- **Neon Kart Racer**: https://nomoshkar.github.io/kart-track-racing-web/
+- **Godot Kart Racing**: https://nomoshkar.github.io/kart-racing-gadot-web/
+- **Meridian (NLP hackathon)**: https://nomoshkar.github.io/NLP_hackathon/
+
+## Run locally
+
+No build step or package installation is required. Serve this directory with any static server:
+
+```powershell
+python -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Deploy to GitHub Pages
+
+The included workflow at `.github/workflows/pages.yml` deploys the repository root whenever `main` changes. In the repository's **Settings → Pages**, select **GitHub Actions** as the source. The `.nojekyll` file is included for branch-based hosting as an alternative.
+
+## Files
+
+- `index.html` — page content and hand-drawn animated project scenes
+- `styles.css` — visual system, responsive layouts, themes, and animations
+- `script.js` — filters, parallax, card tilt, sparkles, theme switching, and mascot interactions
+- `assets/` — local favicon and social preview artwork
+
+Google Fonts are loaded for Bricolage Grotesque and DM Sans, with local system-font fallbacks.

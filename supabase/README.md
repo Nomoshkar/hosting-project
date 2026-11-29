@@ -80,6 +80,7 @@ After setup, verify on a deployed or locally served site as a signed-out visitor
 - [ ] Games load and like counts show (not `—`).
 - [ ] The first like creates an anonymous session with **no login prompt**.
 - [ ] Liking toggles on/off and the count updates immediately.
+- [ ] Each game card's **Feedback** button opens the chooser, preselects that game, and lands on the right tab.
 - [ ] Each of the four forms submits successfully and the row appears in Studio.
 - [ ] A **sixth submission within 10 minutes** is rejected with a friendly message.
 - [ ] Direct table reads of other visitors' submissions return **no rows** (RLS select-own).

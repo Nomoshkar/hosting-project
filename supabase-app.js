@@ -69,6 +69,7 @@
     const notice = document.querySelector('[data-supabase-notice]');
     if (notice) notice.hidden = false;
     likeButtons.forEach((button) => { button.disabled = true; });
+    document.querySelectorAll('[data-game-feedback]').forEach((button) => { button.disabled = true; });
     forms.forEach((form) => {
       // Also block implicit Enter-key submission while the backend is unavailable.
       form.addEventListener('submit', (event) => event.preventDefault());
@@ -158,7 +159,9 @@
 
     const label = title || button.dataset.likeTitle || getCardTitle(button) || 'this game';
     if (title) button.dataset.likeTitle = title;
-    const suffix = known ? `, ${plainFormatter.format(safeCount)} likes` : '';
+    const suffix = known
+      ? `, ${plainFormatter.format(safeCount)} ${safeCount === 1 ? 'like' : 'likes'}`
+      : '';
     button.setAttribute('aria-label', `${liked ? 'Unlike' : 'Like'} ${label}${suffix}`);
     button.setAttribute('aria-pressed', String(Boolean(liked)));
     button.classList.toggle('is-liked', Boolean(liked));
@@ -201,6 +204,26 @@
     }
   }
 
+  function applyPendingGame(select) {
+    const slug = select?.dataset.pendingGameSlug;
+    if (!slug) return;
+    const match = [...select.options].find((option) => option.dataset.gameSlug === slug);
+    if (!match) return;
+    select.value = match.value;
+    delete select.dataset.pendingGameSlug;
+  }
+
+  function applyGameToSelects(slug) {
+    if (!slug) return;
+    document.querySelectorAll('[data-game-select]').forEach((select) => {
+      select.dataset.pendingGameSlug = slug;
+      applyPendingGame(select);
+    });
+    // The feature form only submits game_id when area is "game".
+    const featureArea = document.querySelector('[data-request-form="feature_requests"] [name="area"]');
+    if (featureArea) featureArea.value = 'game';
+  }
+
   async function loadGames(client) {
     if (!document.querySelector('[data-game-select]')) return;
     try {
@@ -220,8 +243,10 @@
           option.value = game.id;
           option.textContent = String(game.title || game.slug || '');
           option.dataset.gameOption = '';
+          option.dataset.gameSlug = String(game.slug || '');
           select.appendChild(option);
         });
+        applyPendingGame(select);
       });
     } catch (error) {
       console.warn('[supabase] Could not load the game list:', error);
@@ -335,6 +360,100 @@
     });
   }
 
+  // ---- Character counters -------------------------------------------------
+  function updateCharacterCounter(counter) {
+    if (!counter) return;
+    const field = counter.closest('.form-field')?.querySelector('textarea, input[maxlength]');
+    if (!field) return;
+    const max = Number(field.getAttribute('maxlength')) || 0;
+    counter.textContent = `${field.value.length} / ${max}`;
+  }
+
+  function wireCharacterCounters() {
+    document.querySelectorAll('[data-char-count]').forEach((counter) => {
+      const field = counter.closest('.form-field')?.querySelector('textarea, input[maxlength]');
+      if (!field) return;
+      if (field.dataset.counterWired !== 'true') {
+        field.dataset.counterWired = 'true';
+        field.addEventListener('input', () => updateCharacterCounter(counter));
+      }
+      updateCharacterCounter(counter);
+    });
+  }
+
+  function refreshCharacterCounters(root) {
+    (root || document).querySelectorAll('[data-char-count]').forEach(updateCharacterCounter);
+  }
+
+  // ---- Game feedback dialog -----------------------------------------------
+  function wireGameFeedback() {
+    const dialog = document.querySelector('[data-feedback-dialog]');
+    const feedbackButtons = [...document.querySelectorAll('[data-game-feedback]')];
+    if (!feedbackButtons.length) return;
+    let activeGame = null;
+
+    const openRequest = (tabName, slug) => {
+      applyGameToSelects(slug);
+      const tab = document.querySelector(`[data-request-tab="${tabName}"]`);
+      activateTab(tab);
+      const section = document.getElementById('requests');
+      if (section && typeof section.scrollIntoView === 'function') {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (tab && typeof tab.focus === 'function') {
+        tab.focus({ preventScroll: true });
+      }
+    };
+
+    const closeDialog = () => {
+      if (!dialog) return;
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    };
+
+    feedbackButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const slug = button.dataset.gameFeedback;
+        if (!slug) return;
+        const title = getCardTitle(button) || 'this game';
+        activeGame = { slug, title };
+        if (!dialog || typeof dialog.showModal !== 'function') {
+          openRequest('bug', slug);
+          activeGame = null;
+          return;
+        }
+        const nameEl = dialog.querySelector('[data-feedback-game]');
+        if (nameEl) nameEl.textContent = title;
+        dialog.showModal();
+      });
+    });
+
+    if (!dialog) return;
+
+    dialog.querySelector('[data-feedback-close]')?.addEventListener('click', closeDialog);
+
+    // Clicking the backdrop (the dialog element itself) closes the dialog.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+
+    dialog.querySelectorAll('[data-feedback-choice]').forEach((choice) => {
+      choice.addEventListener('click', () => {
+        if (!activeGame) return;
+        const tabName = choice.dataset.feedbackChoice;
+        if (tabName !== 'bug' && tabName !== 'feature') return;
+        const { slug } = activeGame;
+        closeDialog();
+        openRequest(tabName, slug);
+        activeGame = null;
+      });
+    });
+
+    dialog.addEventListener('close', () => {
+      activeGame = null;
+    });
+  }
+
   // ---- Request forms ------------------------------------------------------
   function submitButton(form) {
     return form.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
@@ -356,6 +475,7 @@
           // Bots fill the hidden honeypot: fake success, never touch Supabase.
           if (honeypot && String(honeypot.value || '').trim()) {
             form.reset();
+            refreshCharacterCounters(form);
             setStatus(statusEl, 'Thanks — your message is in.', 'success');
             return;
           }
@@ -420,6 +540,7 @@
             if (result.error) throw result.error;
 
             form.reset();
+            refreshCharacterCounters(form);
             form.dataset.openedAt = String(Date.now());
             setStatus(statusEl, 'Thanks — your message is in.', 'success');
             showToast('Thanks — your message is in.');
@@ -450,6 +571,7 @@
 
   // ---- Boot ---------------------------------------------------------------
   function init() {
+    wireCharacterCounters();
     const config = window.NOMO_SUPABASE;
     const supabase = window.supabase;
     const publishableKey = config?.publishableKey;
@@ -480,6 +602,7 @@
     wireLikeButtons(client);
     wireTabs();
     wireForms(client);
+    wireGameFeedback();
     void loadLikeSummary(client);
     void loadGames(client);
   }

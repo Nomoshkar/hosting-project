@@ -35,7 +35,7 @@ The included workflow at `.github/workflows/pages.yml` deploys the repository ro
 - `styles.css` — visual system, responsive layouts, themes, and animations
 - `script.js` — filters, parallax, card tilt, sparkles, theme switching, and mascot interactions
 - `supabase-config.js` — public project URL and publishable key
-- `supabase-app.js` — anonymous auth, game likes, request tabs, and submission forms
+- `supabase-app.js` — anonymous auth, game likes, per-game feedback, request tabs, and submission forms
 - `supabase/` — SQL migrations, seed data, and setup documentation
 - `assets/` — local favicon and social preview artwork
 

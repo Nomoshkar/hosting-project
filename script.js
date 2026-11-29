@@ -39,7 +39,7 @@
   // Keep the little navigation pill in sync with the section being read.
   const header = document.querySelector('.site-header');
   const navLinks = [...document.querySelectorAll('[data-nav]')];
-  const sections = ['games', 'demos', 'about'].map((id) => document.getElementById(id));
+  const sections = ['games', 'demos', 'about', 'requests'].map((id) => document.getElementById(id));
   let scrollTicking = false;
 
   const updateActiveSection = () => {

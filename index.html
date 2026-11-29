@@ -41,6 +41,7 @@
     <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></symbol>
     <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
     <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -56,6 +57,7 @@
         <a href="#games" data-nav="games"><span>Play</span><span class="nav-count">05</span></a>
         <a href="#demos" data-nav="demos">Demos</a>
         <a href="#about" data-nav="about">About</a>
+        <a href="#requests" data-nav="requests">Requests</a>
       </nav>
 
       <div class="header-actions">
@@ -149,7 +151,7 @@
       </div>
 
       <div class="games-grid" id="games-grid">
-        <article class="project-card reveal" data-category="strategy">
+        <article class="project-card reveal" data-category="strategy" data-game-slug="ironhold">
           <a class="project-link" href="https://nomoshkar.github.io/island-tower-defense-web/" target="_blank" rel="noopener noreferrer">
             <div class="project-visual visual-ironhold">
               <span class="genre-tag">STRATEGY</span>
@@ -181,9 +183,13 @@
               <div class="project-meta"><span>THE LAST BASTION</span><span>TOUCH + KEYS</span></div>
             </div>
           </a>
+          <button class="like-button" type="button" data-like="ironhold" aria-pressed="false" aria-label="Like Ironhold">
+            <svg aria-hidden="true"><use href="#icon-heart"/></svg>
+            <span class="like-count" aria-hidden="true">—</span>
+          </button>
         </article>
 
-        <article class="project-card reveal" data-category="adventure">
+        <article class="project-card reveal" data-category="adventure" data-game-slug="little-web-hero">
           <a class="project-link" href="https://nomoshkar.github.io/little-web-hero-web/" target="_blank" rel="noopener noreferrer">
             <div class="project-visual visual-hero">
               <span class="genre-tag">ADVENTURE</span>
@@ -210,9 +216,13 @@
               <div class="project-meta"><span>WEB-SWINGING</span><span>TOUCH + KEYS</span></div>
             </div>
           </a>
+          <button class="like-button" type="button" data-like="little-web-hero" aria-pressed="false" aria-label="Like Little Web Hero">
+            <svg aria-hidden="true"><use href="#icon-heart"/></svg>
+            <span class="like-count" aria-hidden="true">—</span>
+          </button>
         </article>
 
-        <article class="project-card reveal" data-category="adventure">
+        <article class="project-card reveal" data-category="adventure" data-game-slug="super-wonder-bros">
           <a class="project-link" href="https://nomoshkar.github.io/wonder-bros-web/" target="_blank" rel="noopener noreferrer">
             <div class="project-visual visual-wonder">
               <span class="genre-tag">PLATFORMER</span>
@@ -240,9 +250,13 @@
               <div class="project-meta"><span>5 WORLDS</span><span>TOUCH + KEYS</span></div>
             </div>
           </a>
+          <button class="like-button" type="button" data-like="super-wonder-bros" aria-pressed="false" aria-label="Like Super Wonder Bros">
+            <svg aria-hidden="true"><use href="#icon-heart"/></svg>
+            <span class="like-count" aria-hidden="true">—</span>
+          </button>
         </article>
 
-        <article class="project-card reveal" data-category="racing">
+        <article class="project-card reveal" data-category="racing" data-game-slug="neon-kart-racer">
           <a class="project-link" href="https://nomoshkar.github.io/kart-track-racing-web/" target="_blank" rel="noopener noreferrer">
             <div class="project-visual visual-neon">
               <span class="genre-tag">RACING</span>
@@ -269,9 +283,13 @@
               <div class="project-meta"><span>12 CIRCUITS</span><span>ARCADE RACING</span></div>
             </div>
           </a>
+          <button class="like-button" type="button" data-like="neon-kart-racer" aria-pressed="false" aria-label="Like Neon Kart Racer">
+            <svg aria-hidden="true"><use href="#icon-heart"/></svg>
+            <span class="like-count" aria-hidden="true">—</span>
+          </button>
         </article>
 
-        <article class="project-card reveal" data-category="racing">
+        <article class="project-card reveal" data-category="racing" data-game-slug="godot-kart-racing">
           <a class="project-link" href="https://nomoshkar.github.io/kart-racing-gadot-web/" target="_blank" rel="noopener noreferrer">
             <div class="project-visual visual-godot">
               <span class="genre-tag">RACING</span>
@@ -297,6 +315,10 @@
               <div class="project-meta"><span>68 TRACKS</span><span>8 CUPS</span></div>
             </div>
           </a>
+          <button class="like-button" type="button" data-like="godot-kart-racing" aria-pressed="false" aria-label="Like Godot Kart Racing">
+            <svg aria-hidden="true"><use href="#icon-heart"/></svg>
+            <span class="like-count" aria-hidden="true">—</span>
+          </button>
         </article>
 
         <aside class="arcade-note reveal" data-note>
@@ -306,7 +328,10 @@
           <span class="note-kicker">STILL GROWING</span>
           <h3>There’s always another level.</h3>
           <p>More little worlds and happy accidents are on the way.</p>
-          <a href="https://github.com/Nomoshkar?tab=repositories" target="_blank" rel="noopener noreferrer">Follow along on GitHub <svg aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+          <div class="note-links">
+            <a href="#requests">Request the next little world <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a href="https://github.com/Nomoshkar?tab=repositories" target="_blank" rel="noopener noreferrer">Follow along on GitHub <svg aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+          </div>
         </aside>
       </div>
     </section>
@@ -382,6 +407,191 @@
         </div>
       </div>
     </section>
+
+    <section class="request-section section-space" id="requests" aria-labelledby="requests-title">
+      <div class="page-width">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-icon">✎</span> THE SUGGESTION BOX</div>
+            <h2 id="requests-title">What should I make next?</h2>
+            <p>Request a game, report a bug, or leave a note. No account needed.</p>
+          </div>
+          <div class="request-count" aria-hidden="true"><svg><use href="#icon-sparkle"/></svg><span>YOUR IDEAS<br>WELCOME HERE</span></div>
+        </div>
+
+        <div class="request-card reveal">
+          <p class="request-offline" data-supabase-notice hidden>Interactions are temporarily unavailable. The games above still work.</p>
+
+          <div class="request-tabs" role="tablist" aria-label="Choose a request type">
+            <button class="request-tab is-active" type="button" role="tab" id="tab-item" aria-selected="true" aria-controls="panel-item" data-request-tab="item">Request an item</button>
+            <button class="request-tab" type="button" role="tab" id="tab-bug" aria-selected="false" aria-controls="panel-bug" data-request-tab="bug" tabindex="-1">Report a bug</button>
+            <button class="request-tab" type="button" role="tab" id="tab-feature" aria-selected="false" aria-controls="panel-feature" data-request-tab="feature" tabindex="-1">Suggest a feature</button>
+            <button class="request-tab" type="button" role="tab" id="tab-feedback" aria-selected="false" aria-controls="panel-feedback" data-request-tab="feedback" tabindex="-1">General feedback</button>
+          </div>
+
+          <div class="request-panels">
+            <div class="request-panel" id="panel-item" role="tabpanel" aria-labelledby="tab-item" data-request-panel="item">
+              <form class="request-form" data-request-form="item_requests">
+                <div class="form-grid">
+                  <label class="form-field">
+                    <span class="form-label">What are you requesting?</span>
+                    <select name="item_type" required>
+                      <option value="game">A game</option>
+                      <option value="software">Software or a tool</option>
+                      <option value="demo">A demo or experiment</option>
+                      <option value="website">A website</option>
+                      <option value="other">Something else</option>
+                    </select>
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Short title</span>
+                    <input name="title" type="text" required minlength="3" maxlength="160" placeholder="A cozy puzzle game about…">
+                  </label>
+                  <label class="form-field form-field-wide">
+                    <span class="form-label">Tell me a little more</span>
+                    <textarea name="description" required minlength="10" maxlength="4000" rows="5" placeholder="What would you like to see?"></textarea>
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Reference link <span class="form-optional">(optional)</span></span>
+                    <input name="reference_url" type="url" maxlength="500" placeholder="https://…">
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Email <span class="form-optional">(optional)</span></span>
+                    <input name="contact_email" type="email" maxlength="254" placeholder="you@example.com">
+                  </label>
+                </div>
+                <div class="form-honeypot" aria-hidden="true">
+                  <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <div class="form-actions">
+                  <button class="button button-primary" type="submit">Send request <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                  <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+
+            <div class="request-panel" id="panel-bug" role="tabpanel" aria-labelledby="tab-bug" data-request-panel="bug" hidden>
+              <form class="request-form" data-request-form="bug_reports">
+                <div class="form-grid">
+                  <label class="form-field">
+                    <span class="form-label">Which game? <span class="form-optional">(optional)</span></span>
+                    <select name="game_id" data-game-select>
+                      <option value="">Not game-specific</option>
+                    </select>
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">How bad is it?</span>
+                    <select name="severity" required>
+                      <option value="low">Low — cosmetic</option>
+                      <option value="medium" selected>Medium — annoying</option>
+                      <option value="high">High — blocks play</option>
+                      <option value="critical">Critical — crash or data loss</option>
+                    </select>
+                  </label>
+                  <label class="form-field form-field-wide">
+                    <span class="form-label">What went wrong?</span>
+                    <input name="title" type="text" required minlength="5" maxlength="160" placeholder="The jump button stops working after…">
+                  </label>
+                  <label class="form-field form-field-wide">
+                    <span class="form-label">Description</span>
+                    <textarea name="description" required minlength="10" maxlength="4000" rows="4" placeholder="What happened, and what did you expect?"></textarea>
+                  </label>
+                  <label class="form-field form-field-wide">
+                    <span class="form-label">Steps to reproduce <span class="form-optional">(optional)</span></span>
+                    <textarea name="steps_to_reproduce" maxlength="2000" rows="3" placeholder="1. Open the game… 2. Press…"></textarea>
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Email <span class="form-optional">(optional)</span></span>
+                    <input name="contact_email" type="email" maxlength="254" placeholder="you@example.com">
+                  </label>
+                </div>
+                <div class="form-honeypot" aria-hidden="true">
+                  <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <div class="form-actions">
+                  <button class="button button-primary" type="submit">Send bug report <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                  <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+
+            <div class="request-panel" id="panel-feature" role="tabpanel" aria-labelledby="tab-feature" data-request-panel="feature" hidden>
+              <form class="request-form" data-request-form="feature_requests">
+                <div class="form-grid">
+                  <label class="form-field">
+                    <span class="form-label">Where would it live?</span>
+                    <select name="area" required>
+                      <option value="site">The whole site</option>
+                      <option value="game">An existing game</option>
+                      <option value="demo">A demo or experiment</option>
+                      <option value="other">Somewhere else</option>
+                    </select>
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Related game <span class="form-optional">(optional)</span></span>
+                    <select name="game_id" data-game-select>
+                      <option value="">Not game-specific</option>
+                    </select>
+                  </label>
+                  <label class="form-field form-field-wide">
+                    <span class="form-label">Short title</span>
+                    <input name="title" type="text" required minlength="5" maxlength="160" placeholder="Add a mute button to…">
+                  </label>
+                  <label class="form-field form-field-wide">
+                    <span class="form-label">Details</span>
+                    <textarea name="details" required minlength="10" maxlength="4000" rows="4" placeholder="How would it work? Why would it be useful?"></textarea>
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Email <span class="form-optional">(optional)</span></span>
+                    <input name="contact_email" type="email" maxlength="254" placeholder="you@example.com">
+                  </label>
+                </div>
+                <div class="form-honeypot" aria-hidden="true">
+                  <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <div class="form-actions">
+                  <button class="button button-primary" type="submit">Send suggestion <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                  <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+
+            <div class="request-panel" id="panel-feedback" role="tabpanel" aria-labelledby="tab-feedback" data-request-panel="feedback" hidden>
+              <form class="request-form" data-request-form="feedback">
+                <div class="form-grid">
+                  <label class="form-field">
+                    <span class="form-label">What kind of note?</span>
+                    <select name="kind" required>
+                      <option value="general">General feedback</option>
+                      <option value="suggestion">A small suggestion</option>
+                      <option value="compliment">A compliment</option>
+                      <option value="other">Something else</option>
+                    </select>
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Email <span class="form-optional">(optional)</span></span>
+                    <input name="contact_email" type="email" maxlength="254" placeholder="you@example.com">
+                  </label>
+                  <label class="form-field form-field-wide">
+                    <span class="form-label">Your note</span>
+                    <textarea name="message" required minlength="10" maxlength="4000" rows="5" placeholder="Tell me what you think…"></textarea>
+                  </label>
+                </div>
+                <div class="form-honeypot" aria-hidden="true">
+                  <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <div class="form-actions">
+                  <button class="button button-primary" type="submit">Send feedback <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                  <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <p class="request-privacy"><svg aria-hidden="true"><use href="#icon-lock"/></svg><span>No account needed. An anonymous ID is stored to prevent duplicate votes and spam.</span></p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer page-width">
@@ -392,6 +602,11 @@
     </div>
   </footer>
 
+  <div class="site-toast" data-site-toast role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="./supabase-config.js" defer></script>
+  <script src="./supabase-app.js" defer></script>
   <script src="./script.js"></script>
 </body>
 </html>

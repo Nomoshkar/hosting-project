@@ -62,49 +62,245 @@
   }, { passive: true });
   updateActiveSection();
 
-  // Genre filters.
+  // Arcade discovery: search, filters, sorting, saved favorites, and compact view.
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const projectCards = [...document.querySelectorAll('[data-category]')];
   const arcadeNote = document.querySelector('[data-note]');
   const filterStatus = document.getElementById('filter-status');
+  const gamesGrid = document.getElementById('games-grid');
+  const searchInput = document.getElementById('game-search');
+  const sortSelect = document.getElementById('game-sort');
+  const favoritesOnly = document.getElementById('favorites-only');
+  const compactToggle = document.getElementById('compact-toggle');
+  const favoriteButtons = [...document.querySelectorAll('[data-favorite]')];
+  const initialCardOrder = new Map(projectCards.map((card, index) => [card, index]));
+  const storage = {
+    read(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(`nomo-${key}`)) ?? fallback; } catch (_) { return fallback; }
+    },
+    write(key, value) {
+      try { localStorage.setItem(`nomo-${key}`, JSON.stringify(value)); } catch (_) {}
+    }
+  };
+  let activeFilter = 'all';
+  let favoriteSlugs = new Set(storage.read('favorites', []));
+
+  const renderFavorites = () => {
+    favoriteButtons.forEach((button) => {
+      const slug = button.closest('[data-game-slug]')?.dataset.gameSlug;
+      const saved = favoriteSlugs.has(slug);
+      button.setAttribute('aria-pressed', String(saved));
+      button.setAttribute('aria-label', `${saved ? 'Remove' : 'Save'} ${button.closest('[data-game-name]')?.dataset.gameName || 'game'} ${saved ? 'from' : 'to'} My shelf`);
+      button.querySelector('span').textContent = saved ? 'Saved' : 'Save';
+      button.classList.toggle('is-saved', saved);
+    });
+  };
+
+  function sortCards() {
+    const sortBy = sortSelect?.value || 'featured';
+    const sorted = [...projectCards].sort((a, b) => {
+      if (sortBy === 'recent') return Number(b.dataset.pushedAt || 0) - Number(a.dataset.pushedAt || 0) || initialCardOrder.get(a) - initialCardOrder.get(b);
+      if (sortBy === 'name') return a.dataset.gameName.localeCompare(b.dataset.gameName);
+      if (sortBy === 'genre') return a.dataset.category.localeCompare(b.dataset.category) || a.dataset.gameName.localeCompare(b.dataset.gameName);
+      return initialCardOrder.get(a) - initialCardOrder.get(b);
+    });
+    sorted.forEach((card) => gamesGrid.insertBefore(card, arcadeNote));
+  }
+
+  function updatePassport() {
+    const explored = new Set(storage.read('explored', []));
+    const count = Math.min(explored.size, projectCards.length);
+    document.getElementById('passport-count').textContent = `${count} / ${projectCards.length}`;
+    document.querySelector('.passport-progress').setAttribute('aria-valuenow', String(count));
+    document.getElementById('passport-progress-fill').style.width = `${(count / projectCards.length) * 100}%`;
+    document.getElementById('passport-status').textContent = count === projectCards.length
+      ? 'All worlds explored — passport complete! ✨'
+      : count ? `${projectCards.length - count} more ${projectCards.length - count === 1 ? 'world' : 'worlds'} to discover.`
+        : 'Your adventures are saved just on this device.';
+  }
+
+  function renderRecent() {
+    const recent = storage.read('recent', []);
+    const region = document.getElementById('recently-played');
+    const list = document.getElementById('recent-list');
+    list.replaceChildren();
+    recent.map((slug) => projectCards.find((card) => card.dataset.gameSlug === slug)).filter(Boolean).forEach((card) => {
+      const link = document.createElement('a');
+      link.className = 'recent-game';
+      link.href = card.querySelector('.project-link').href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `${card.dataset.gameEmoji} ${card.dataset.gameName} ↗`;
+      link.addEventListener('click', () => recordPlay(card));
+      list.append(link);
+    });
+    region.hidden = !recent.length;
+  }
+
+  function recordPlay(card) {
+    const slug = card.dataset.gameSlug;
+    const recent = storage.read('recent', []).filter((item) => item !== slug);
+    storage.write('recent', [slug, ...recent].slice(0, 4));
+    const explored = new Set(storage.read('explored', []));
+    explored.add(slug);
+    storage.write('explored', [...explored]);
+    updatePassport();
+    renderRecent();
+  }
+
+  function applyArcadeState() {
+    const query = (searchInput?.value || '').trim().toLocaleLowerCase();
+    let visibleCount = 0;
+    projectCards.forEach((card) => {
+      const matchesGenre = activeFilter === 'all' || card.dataset.category === activeFilter;
+      const haystack = `${card.dataset.gameName} ${card.dataset.gameTags} ${card.dataset.category}`.toLocaleLowerCase();
+      const matchesQuery = !query || haystack.includes(query);
+      const matchesFavorites = !favoritesOnly?.checked || favoriteSlugs.has(card.dataset.gameSlug);
+      const shouldShow = matchesGenre && matchesQuery && matchesFavorites;
+      card.hidden = !shouldShow;
+      if (shouldShow) {
+        visibleCount += 1;
+        card.classList.add('is-visible');
+      }
+    });
+    arcadeNote.hidden = activeFilter !== 'all' || Boolean(query) || Boolean(favoritesOnly?.checked);
+    filterStatus.textContent = query
+      ? `Found ${visibleCount} ${visibleCount === 1 ? 'game' : 'games'} for “${searchInput.value.trim()}”`
+      : favoritesOnly?.checked
+        ? `Showing ${visibleCount} saved ${visibleCount === 1 ? 'game' : 'games'}`
+        : activeFilter === 'all'
+          ? `Showing all ${visibleCount} games`
+          : `Showing ${visibleCount} ${activeFilter} ${visibleCount === 1 ? 'game' : 'games'}`;
+  }
 
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-      let visibleCount = 0;
-
+      activeFilter = button.dataset.filter;
       filterButtons.forEach((item) => {
         const isActive = item === button;
         item.classList.toggle('is-active', isActive);
         item.setAttribute('aria-pressed', String(isActive));
       });
-
-      projectCards.forEach((card) => {
-        const shouldShow = filter === 'all' || card.dataset.category === filter;
-        card.style.transitionDelay = '0ms';
-        card.hidden = !shouldShow;
-        if (shouldShow) {
-          visibleCount += 1;
-          card.classList.add('is-visible');
-          if (!reducedMotion.matches && card.animate) {
-            card.animate(
-              [
-                { opacity: 0, translate: '0 10px' },
-                { opacity: 1, translate: '0 0' }
-              ],
-              { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
-            );
-          }
-        }
-      });
-
-      arcadeNote.hidden = filter !== 'all';
-      const label = filter === 'all'
-        ? `Showing all ${visibleCount} games`
-        : `Showing ${visibleCount} ${filter} ${visibleCount === 1 ? 'game' : 'games'}`;
-      filterStatus.textContent = label;
+      applyArcadeState();
     });
   });
+  searchInput?.addEventListener('input', applyArcadeState);
+  sortSelect?.addEventListener('change', sortCards);
+  favoritesOnly?.addEventListener('change', applyArcadeState);
+  favoriteButtons.forEach((button) => button.addEventListener('click', () => {
+    const slug = button.closest('[data-game-slug]')?.dataset.gameSlug;
+    if (!slug) return;
+    if (favoriteSlugs.has(slug)) favoriteSlugs.delete(slug);
+    else favoriteSlugs.add(slug);
+    storage.write('favorites', [...favoriteSlugs]);
+    renderFavorites();
+    applyArcadeState();
+  }));
+  compactToggle?.addEventListener('click', () => {
+    const compact = compactToggle.getAttribute('aria-pressed') !== 'true';
+    compactToggle.setAttribute('aria-pressed', String(compact));
+    compactToggle.querySelector('span').textContent = compact ? 'Comfort' : 'Compact';
+    gamesGrid.classList.toggle('is-compact', compact);
+  });
+
+  const dailyPickIndex = Math.floor(Date.now() / 86400000) % projectCards.length;
+  const dailyPick = projectCards[dailyPickIndex];
+  document.getElementById('daily-pick-title').textContent = dailyPick.dataset.gameName;
+  document.getElementById('daily-pick-copy').textContent = `${dailyPick.dataset.gameEmoji} ${dailyPick.dataset.gameTags.split(' ').slice(0, 3).join(' · ')} — a little world chosen just for today.`;
+  const dailyLink = document.getElementById('daily-pick-link');
+  dailyLink.href = dailyPick.querySelector('.project-link').href;
+  dailyLink.target = '_blank';
+  dailyLink.rel = 'noopener noreferrer';
+  dailyLink.addEventListener('click', () => recordPlay(dailyPick));
+
+  const pickRandomGame = () => {
+    const choices = projectCards.filter((card) => !card.hidden);
+    if (!choices.length) {
+      searchInput?.focus();
+      return;
+    }
+    const choice = choices[Math.floor(Math.random() * choices.length)];
+    recordPlay(choice);
+    window.open(choice.querySelector('.project-link').href, '_blank', 'noopener,noreferrer');
+  };
+  document.getElementById('surprise-button').addEventListener('click', pickRandomGame);
+  document.getElementById('clear-recent').addEventListener('click', () => {
+    storage.write('recent', []);
+    renderRecent();
+  });
+  document.addEventListener('keydown', (event) => {
+    const typing = event.target.matches('input, textarea, select, [contenteditable="true"]');
+    if (event.key === '/' && !typing) {
+      event.preventDefault();
+      searchInput.focus();
+    } else if (event.key === 'Escape' && document.activeElement === searchInput && searchInput.value) {
+      searchInput.value = '';
+      applyArcadeState();
+    } else if (event.key.toLowerCase() === 'r' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      pickRandomGame();
+    }
+  });
+  projectCards.forEach((card) => card.querySelector('.project-link').addEventListener('click', () => recordPlay(card)));
+  renderFavorites();
+  renderRecent();
+  updatePassport();
+
+  // Public GitHub repo pushed_at is the source-of-truth update timestamp.
+  const repoCards = [...document.querySelectorAll('[data-repo-updated]')];
+  const repoCacheKey = 'repo-push-cache-v1';
+  const repoCache = storage.read(repoCacheKey, {});
+  const renderRepoTime = (card, pushedAt) => {
+    const time = card.querySelector('[data-updated-time]');
+    const date = new Date(pushedAt);
+    if (!time || Number.isNaN(date.getTime())) return;
+    time.dateTime = date.toISOString();
+    time.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    time.title = `Public GitHub repository push: ${date.toLocaleString()}`;
+    const gameCard = card.closest('[data-game-repo]');
+    if (gameCard) gameCard.dataset.pushedAt = String(date.getTime());
+    card.classList.add('has-update');
+    sortCards();
+  };
+  const fetchRepoTimes = async () => {
+    const now = Date.now();
+    const repos = [...new Set(repoCards.map((card) => card.closest('[data-game-repo]')?.dataset.gameRepo || 'NLP_hackathon'))];
+    await Promise.all(repos.map(async (repo) => {
+      const cached = repoCache[repo];
+      if (cached?.pushedAt && now - cached.fetchedAt < 60 * 60 * 1000) {
+        repoCards.forEach((card) => {
+          const cardRepo = card.closest('[data-game-repo]')?.dataset.gameRepo || 'NLP_hackathon';
+          if (cardRepo === repo) renderRepoTime(card, cached.pushedAt);
+        });
+        return;
+      }
+      try {
+        const response = await fetch(`https://api.github.com/repos/Nomoshkar/${encodeURIComponent(repo)}`, {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+        const data = await response.json();
+        if (!data.pushed_at) throw new Error('No public push time available');
+        repoCache[repo] = { pushedAt: data.pushed_at, fetchedAt: now };
+        repoCards.forEach((card) => {
+          const cardRepo = card.closest('[data-game-repo]')?.dataset.gameRepo || 'NLP_hackathon';
+          if (cardRepo === repo) renderRepoTime(card, data.pushed_at);
+        });
+      } catch (_) {
+        repoCards.forEach((card) => {
+          const game = card.closest('[data-game-repo]');
+          const repoForCard = game?.dataset.gameRepo || 'NLP_hackathon';
+          if (repoForCard === repo) {
+            const time = card.querySelector('[data-updated-time]');
+            if (time) time.textContent = cached?.pushedAt ? 'Cached date unavailable' : 'Date unavailable';
+            card.classList.add('update-unavailable');
+          }
+        });
+      }
+    }));
+    storage.write(repoCacheKey, repoCache);
+    if (sortSelect?.value === 'recent') sortCards();
+  };
+  fetchRepoTimes();
 
   // Pointer parallax, gentle card tilt, and magnetic buttons.
   if (finePointer.matches && !reducedMotion.matches) {

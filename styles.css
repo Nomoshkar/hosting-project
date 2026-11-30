@@ -1238,6 +1238,109 @@ img, svg { max-width: 100%; }
   .section-heading h2 { font-size: 32px; }
 }
 
+/* Arcade discovery features */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.hero-quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.hero-quick-links a { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 10px; font-weight: 700; transition: transform .2s, color .2s, border-color .2s; }
+.hero-quick-links a:hover { transform: translateY(-2px); color: var(--ink); border-color: var(--purple); }
+.arcade-controls { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto auto auto; align-items: center; gap: 9px; margin: 0 0 9px; }
+.game-search { position: relative; display: flex; align-items: center; min-width: 0; }
+.game-search svg { position: absolute; left: 13px; width: 19px; height: 19px; fill: none; stroke: var(--muted); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.game-search input, .sort-control select { min-height: 43px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 600 11px var(--body); outline: none; }
+.game-search input { width: 100%; padding: 10px 12px 10px 40px; }
+.game-search input:focus, .sort-control select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 18%, transparent); }
+.game-search input::placeholder { color: var(--muted); font-weight: 400; }
+.sort-control { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 9px; font-weight: 700; }
+.sort-control select { padding: 0 10px; }
+.favorites-filter, .view-toggle, .surprise-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: transform .2s, color .2s, border-color .2s, background .2s; }
+.favorites-filter:hover, .view-toggle:hover, .surprise-button:hover { transform: translateY(-2px); border-color: var(--purple); color: var(--ink); }
+.favorites-filter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.favorites-filter:has(input:checked) { border-color: var(--coral); background: color-mix(in srgb, var(--coral) 17%, var(--surface)); color: var(--ink); }
+.favorites-filter:has(input:focus-visible) { outline: 3px solid var(--purple); outline-offset: 3px; }
+.view-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.view-toggle[aria-pressed="true"] { background: var(--purple-soft); border-color: var(--purple); color: var(--ink); }
+.surprise-button { border-color: var(--ink); background: var(--yellow); color: #302d45; }
+.shortcut-hint { margin: 0 0 25px; color: var(--muted); font-size: 9px; }
+kbd { display: inline-grid; min-width: 18px; height: 19px; place-items: center; margin-inline: 3px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); color: var(--ink); font: 700 9px var(--body); }
+.daily-pick { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 17px; margin: 0 0 16px; padding: 17px 21px; border: 1.5px solid #302d45; border-radius: 20px; background: linear-gradient(105deg, #fff0c3, #f8d9cf 60%, #e5dffc); color: #302d45; box-shadow: 4px 5px 0 rgba(48, 45, 69, .08); }
+.daily-pick-icon { display: grid; place-items: center; width: 49px; height: 49px; border: 1.5px solid #302d45; border-radius: 16px; background: #ffd469; font-size: 26px; transform: rotate(-7deg); }
+.daily-pick-kicker { display: block; color: #665890; font-size: 8px; font-weight: 800; letter-spacing: .15em; }
+.daily-pick strong { display: block; margin-top: 2px; font: 700 20px/1.15 var(--display); letter-spacing: -.03em; }
+.daily-pick p { margin: 3px 0 0; color: #655d6a; font-size: 10px; }
+.daily-pick-link { display: inline-flex; align-items: center; gap: 7px; padding: 10px 13px; border: 1.5px solid #302d45; border-radius: 10px; background: #fffaf0; font-size: 10px; font-weight: 800; white-space: nowrap; transition: transform .2s; }
+.daily-pick-link:hover { transform: translateY(-2px); }
+.daily-pick-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.play-passport { display: grid; grid-template-columns: 45px minmax(140px, 1fr) minmax(100px, .7fr) auto; align-items: center; gap: 13px; margin: 0 0 22px; padding: 12px 17px; border: 1px dashed var(--line); border-radius: 16px; background: var(--surface); }
+.passport-stamp { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--purple-soft); color: var(--purple-deep); font-size: 23px; }
+.passport-copy { display: grid; gap: 1px; }
+.passport-copy strong { font-family: var(--display); font-size: 13px; }
+.passport-copy span { color: var(--muted); font-size: 9px; }
+.passport-progress { height: 8px; overflow: hidden; border-radius: 999px; background: var(--surface-soft); }
+.passport-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--coral), var(--yellow), #8dcc9b); transition: width .4s; }
+.passport-count { color: var(--purple-deep); font: 800 13px var(--display); font-variant-numeric: tabular-nums; }
+.recently-played { margin: 0 0 25px; padding: 15px 17px; border-radius: 16px; background: var(--surface-soft); }
+.recent-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.recent-heading h3 { margin: 0; font: 700 15px var(--display); }
+.recent-heading button { border: 0; background: none; color: var(--muted); font-size: 9px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.recent-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.recent-game { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 9px; font-weight: 700; }
+.recent-game:hover { border-color: var(--purple); }
+.project-body > .repo-update { display: flex; align-items: center; gap: 6px; min-height: 0; margin: 11px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; line-height: 1.4; }
+.repo-update svg { width: 13px; height: 13px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.repo-update time { color: var(--ink); font-weight: 700; }
+.repo-update.update-unavailable time { color: var(--muted); font-weight: 500; }
+.demo-repo-update { margin: 0 0 17px; font-size: 9px; }
+.card-tools { right: 12px; }
+.favorite-button { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 7px 9px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); box-shadow: 0 3px 10px rgba(48, 45, 69, .09); font-size: 9px; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px); transition: transform .2s, color .2s, background .2s; }
+.favorite-button:hover { transform: translateY(-2px); border-color: var(--coral); color: var(--ink); }
+.favorite-button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.favorite-button.is-saved { background: var(--yellow); border-color: #302d45; color: #302d45; }
+.favorite-button.is-saved svg { fill: currentColor; }
+.games-grid.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.games-grid.is-compact .project-visual { aspect-ratio: 640 / 280; }
+.games-grid.is-compact .project-body { padding: 14px 16px; }
+.games-grid.is-compact .project-title-row h3 { font-size: 20px; }
+.games-grid.is-compact .project-body > p { min-height: 0; margin: 7px 0 10px; font-size: 11px; }
+.games-grid.is-compact .project-meta { padding-top: 9px; font-size: 7px; }
+.games-grid.is-compact .repo-update { margin-top: 8px; padding-top: 7px; font-size: 8px; }
+.games-grid.is-compact .arcade-note { min-height: 300px; }
+
+@media (max-width: 860px) {
+  .arcade-controls { grid-template-columns: minmax(180px, 1fr) auto auto; }
+  .game-search { grid-column: 1 / -1; }
+  .sort-control { grid-column: 1; }
+  .daily-pick { grid-template-columns: 48px 1fr; }
+  .daily-pick-link { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 640px) {
+  .hero-quick-links { justify-content: center; }
+  .arcade-controls { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .game-search { grid-column: 1 / -1; }
+  .sort-control { grid-column: 1 / -1; justify-content: space-between; }
+  .sort-control select { flex: 1; }
+  .favorites-filter, .view-toggle, .surprise-button { min-height: 40px; padding-inline: 7px; font-size: 9px; }
+  .shortcut-hint { margin-bottom: 18px; text-align: center; font-size: 8px; }
+  .daily-pick { grid-template-columns: 42px 1fr; gap: 11px; padding: 14px; }
+  .daily-pick-icon { width: 39px; height: 39px; border-radius: 13px; font-size: 21px; }
+  .daily-pick strong { font-size: 17px; }
+  .daily-pick p { font-size: 9px; }
+  .daily-pick-link { grid-column: 1 / -1; justify-self: stretch; justify-content: center; }
+  .play-passport { grid-template-columns: 38px 1fr auto; gap: 9px; padding: 11px; }
+  .passport-stamp { width: 36px; height: 36px; font-size: 20px; }
+  .passport-copy span { font-size: 8px; }
+  .passport-progress { grid-column: 2; grid-row: 2; }
+  .passport-count { grid-column: 3; grid-row: 2; }
+  .games-grid.is-compact { grid-template-columns: 1fr; gap: 16px; }
+  .favorite-button { min-height: 31px; padding: 6px 7px; font-size: 8px; }
+  .project-body > .repo-update { flex-wrap: wrap; font-size: 8px; }
+  .hero-quick-links a { font-size: 9px; }
+}
+@media (max-width: 380px) {
+  .favorite-button span { display: none; }
+  .card-tools { gap: 4px; }
+  .favorites-filter, .view-toggle, .surprise-button { gap: 4px; font-size: 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

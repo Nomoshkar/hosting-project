@@ -2,6 +2,8 @@
 
 A small, whimsical portfolio for Soumik Ghose's browser games and experiments. Built as a dependency-free static site with original animated SVG thumbnails, responsive layouts, keyboard-accessible interactions, reduced-motion support, and a persistent day/night theme.
 
+**Live site:** https://nomoshkar.github.io/hosting-project/
+
 ## Included projects
 
 - **Ironhold — The Last Bastion**: https://nomoshkar.github.io/island-tower-defense-web/
@@ -28,6 +30,8 @@ Then open http://localhost:8000.
 ## Deploy to GitHub Pages
 
 The included workflow at `.github/workflows/pages.yml` deploys the repository root whenever `main` changes. In the repository's **Settings → Pages**, select **GitHub Actions** as the source. The `.nojekyll` file is included for branch-based hosting as an alternative.
+
+Once deployed, the site is live at **https://nomoshkar.github.io/hosting-project/**.
 
 ## Files
 

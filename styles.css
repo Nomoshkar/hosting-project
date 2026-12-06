@@ -1409,3 +1409,203 @@ kbd { display: inline-grid; min-width: 18px; height: 19px; place-items: center; 
   .tiny-controller { width: 130px; }
   .section-heading h2 { font-size: 32px; }
 }
+
+/* ============================================================
+   Bright & colorful polish
+   A more saturated, candy-bright palette plus soft rainbow
+   washes and gradients. Layered last so it wins the cascade
+   while the underlying structure and dark theme stay intact.
+   ============================================================ */
+
+:root {
+  --bg: #fff7ea;
+  --surface: #fffdf8;
+  --surface-soft: #f4eede;
+  --purple: #7c5cf0;
+  --purple-deep: #5b3fd6;
+  --purple-soft: #ece6ff;
+  --coral: #ff7a63;
+  --yellow: #ffce3a;
+  --mint: #9fe6ac;
+  --sky: #7fd4ff;
+  --pink: #ff8ad1;
+}
+
+:root[data-theme="dark"] {
+  --bg: #16172a;
+  --surface: #212336;
+  --surface-soft: #2a2d44;
+  --purple: #b3a2ff;
+  --purple-deep: #c8bcff;
+  --purple-soft: #2c2850;
+  --coral: #ff9a84;
+  --yellow: #ffd469;
+  --mint: #a6e9b4;
+  --sky: #8fe0ff;
+  --pink: #ff9ad8;
+}
+
+/* Soft rainbow wash across the whole page */
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(58rem 40rem at 6% -8%, color-mix(in srgb, var(--pink) 24%, transparent), transparent 62%),
+    radial-gradient(54rem 38rem at 102% 2%, color-mix(in srgb, var(--sky) 22%, transparent), transparent 60%),
+    radial-gradient(52rem 42rem at 48% 110%, color-mix(in srgb, var(--mint) 22%, transparent), transparent 62%);
+  background-attachment: fixed;
+}
+
+/* Colorful glow blooming behind the hero ticket */
+.hero-scene::before {
+  content: "";
+  position: absolute;
+  inset: 6% 2%;
+  z-index: 0;
+  border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%;
+  background: conic-gradient(from 210deg, var(--pink), var(--yellow), var(--mint), var(--sky), var(--purple), var(--pink));
+  filter: blur(48px);
+  opacity: .5;
+  animation: blob-morph 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Rainbow marquee ribbon */
+.marquee {
+  background: linear-gradient(90deg, var(--purple-deep) 0%, var(--purple) 38%, var(--pink) 70%, var(--coral) 100%);
+  background-size: 220% 100%;
+  animation: marquee-hue 14s ease-in-out infinite;
+}
+@keyframes marquee-hue {
+  0%, 100% { background-position: 0 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Gradient primary buttons */
+.button-primary {
+  background: linear-gradient(135deg, var(--coral), var(--yellow));
+  background-size: 170% 170%;
+  background-position: 0 50%;
+}
+.button-primary:hover { background-position: 100% 50%; }
+
+/* Candy-colored eyebrow chips */
+.eyebrow-icon {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: #fff;
+}
+
+/* Gradient section backdrops */
+.demos-section {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--purple-soft) 65%, #fff) 0%,
+    var(--purple-soft) 100%);
+}
+.request-section {
+  background: linear-gradient(180deg,
+    var(--surface-soft) 0%,
+    color-mix(in srgb, var(--pink) 14%, var(--surface-soft)) 100%);
+}
+
+/* Warmer, more colorful about + note cards */
+.about-card {
+  background: linear-gradient(135deg, #ffe6c2 0%, #ffd6e0 46%, #e3d6ff 100%);
+}
+.arcade-note {
+  background: linear-gradient(150deg, #dff5d6 0%, #d6ecff 100%);
+}
+
+/* Brighter demo stage */
+.demo-visual {
+  background-color: #dcf1e2;
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--sky) 70%, #8aab91) .9px, transparent .9px),
+    linear-gradient(140deg, #e9f8e0 0%, #dcf0ff 100%);
+  background-size: 20px 20px, cover;
+}
+
+/* A touch more color on the daily pick + passport progress */
+.daily-pick {
+  background: linear-gradient(105deg, #fff0c3 0%, #ffd9cf 45%, #e5d6ff 78%, #d6e6ff 100%);
+}
+.passport-progress span {
+  background: linear-gradient(90deg, var(--coral), var(--yellow) 45%, var(--mint) 75%, var(--sky));
+}
+
+/* ============================================================
+   Dark mode: turn up the color
+   The night theme was mostly flat navy. These overrides add
+   saturated glows and candy-tinted surfaces so it feels just
+   as vivid as the light theme after dark.
+   ============================================================ */
+:root[data-theme="dark"] {
+  --bg: #141530;
+  --surface: #20244a;
+  --surface-soft: #272c57;
+  --ink: #f8f3ea;
+  --muted: #c4bdd6;
+  --line: #3b4170;
+}
+
+/* Stronger, multi-color rainbow wash */
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(50rem 38rem at 4% -6%, color-mix(in srgb, var(--pink) 42%, transparent), transparent 60%),
+    radial-gradient(48rem 36rem at 104% 0%, color-mix(in srgb, var(--sky) 40%, transparent), transparent 58%),
+    radial-gradient(46rem 40rem at 50% 113%, color-mix(in srgb, var(--mint) 30%, transparent), transparent 60%),
+    radial-gradient(40rem 32rem at 82% 58%, color-mix(in srgb, var(--purple) 28%, transparent), transparent 62%);
+}
+
+/* Luminous hero bloom */
+:root[data-theme="dark"] .hero-scene::before {
+  opacity: .72;
+  filter: blur(56px);
+}
+
+/* Candy-tinted game cards with a colored hover glow */
+:root[data-theme="dark"] .project-card {
+  background: linear-gradient(160deg, #262b5c 0%, #1e2246 100%);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .project-card:hover {
+  border-color: var(--pink);
+  box-shadow: 0 18px 46px rgba(124, 92, 240, .3);
+}
+
+/* Rich gradient section backdrops */
+:root[data-theme="dark"] .demos-section {
+  background: linear-gradient(180deg, #241f52 0%, #2b1f5c 55%, #341f57 100%);
+}
+:root[data-theme="dark"] .request-section {
+  background: linear-gradient(180deg, #1d2147 0%, #2a1f52 100%);
+}
+
+/* Lift the workbench + small surfaces with a subtle tint */
+:root[data-theme="dark"] .request-workbench {
+  background: linear-gradient(165deg, #23284f 0%, #1d2144 100%);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .play-passport,
+:root[data-theme="dark"] .recently-played {
+  background: linear-gradient(120deg, #242a55 0%, #20244a 100%);
+  border-color: var(--line);
+}
+
+/* Make the request intro glow a little brighter at night */
+:root[data-theme="dark"] .request-intro {
+  background: linear-gradient(155deg, #3a2f6e 0%, #4d3a8f 52%, #7a3f86 100%);
+  box-shadow: 0 24px 60px rgba(124, 92, 240, .32);
+}
+
+/* Slightly brighter form fields so they don't read as dead gray */
+:root[data-theme="dark"] .form-field input,
+:root[data-theme="dark"] .form-field select,
+:root[data-theme="dark"] .form-field textarea {
+  background: #1b1f42;
+  border-color: var(--line);
+}
+
+/* Give the footer brand mark a neon pop */
+:root[data-theme="dark"] .brand-mark {
+  color: var(--yellow);
+  filter: drop-shadow(0 0 6px rgba(255, 206, 58, .55));
+}

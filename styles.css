@@ -1609,3 +1609,22 @@ body {
   color: var(--yellow);
   filter: drop-shadow(0 0 6px rgba(255, 206, 58, .55));
 }
+
+/* ABYSS card thumbnail motion (bubbles rise, fish drift).
+   The global prefers-reduced-motion block above neutralises these. */
+@keyframes abyss-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  12% { opacity: .85; }
+  100% { transform: translateY(-150px); opacity: 0; }
+}
+.abyss-bubble { animation: abyss-rise 5s linear infinite; }
+.abyss-bubble.b2 { animation-duration: 7s; animation-delay: 1.2s; }
+.abyss-bubble.b3 { animation-duration: 6s; animation-delay: 2.4s; }
+.abyss-bubble.b4 { animation-duration: 8s; animation-delay: 3.1s; }
+@keyframes abyss-swim {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(26px); }
+}
+.abyss-fish { animation: abyss-swim 7s ease-in-out infinite; }
+.abyss-fish.f2 { animation-duration: 9s; animation-delay: 1s; }
+.abyss-fish.f3 { animation-duration: 8s; animation-delay: 2s; }

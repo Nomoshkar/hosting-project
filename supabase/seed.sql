@@ -1,5 +1,7 @@
 -- seed.sql
--- Idempotent seed data for the five published games.
+-- Idempotent seed data for the six published games.
+-- ABYSS category is 'other' in the DB (games_category_valid constraint);
+-- the site card itself uses data-category="simulation" for filtering.
 
 insert into public.games (slug, title, description, url, category, sort_order, is_published)
 values
@@ -46,6 +48,15 @@ values
     'https://nomoshkar.github.io/kart-racing-gadot-web/',
     'racing',
     5,
+    true
+  ),
+  (
+    'abyss',
+    'ABYSS',
+    'Dive a seamless 2 km ocean — guided First Expedition from coral gardens to the abyss, with up to 100,000 GPU fish.',
+    'https://nomoshkar.github.io/sim-abyss-web/',
+    'other',
+    6,
     true
   )
 on conflict (slug) do update set

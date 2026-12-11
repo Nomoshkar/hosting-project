@@ -100,7 +100,7 @@
       <div class="hero-scene reveal" id="hero-scene">
         <div class="scene-sparkle sparkle-one" aria-hidden="true">✦</div>
         <div class="scene-sparkle sparkle-two" aria-hidden="true">✧</div>
-        <div class="floating-note note-top" aria-hidden="true"><span class="status-dot"></span>5 worlds & counting</div>
+        <div class="floating-note note-top" aria-hidden="true"><span class="status-dot"></span>6 worlds & counting</div>
         <div class="arcade-ticket">
           <div class="ticket-top"><span>ADMIT ONE</span><span>NO. 005</span></div>
           <div class="ticket-window">
@@ -147,19 +147,20 @@
         <div>
           <div class="eyebrow"><span class="eyebrow-icon">✳</span> THE ARCADE</div>
           <h2 id="games-title">Pick a little adventure.</h2>
-          <p>Five browser games. Zero installs. Plenty of “one more try.”</p>
+          <p>Six browser games. Zero installs. Plenty of “one more try.”</p>
         </div>
-        <div class="game-count" aria-label="5 playable games"><strong>05</strong><span>games ready<br>to play</span></div>
+        <div class="game-count" aria-label="6 playable games"><strong>06</strong><span>games ready<br>to play</span></div>
       </div>
 
       <div class="filter-row reveal">
         <div class="filters" role="group" aria-label="Filter games by genre">
-          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All games <span>5</span></button>
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All games <span>6</span></button>
           <button class="filter-button" type="button" data-filter="adventure" aria-pressed="false">Adventure</button>
           <button class="filter-button" type="button" data-filter="racing" aria-pressed="false">Racing</button>
           <button class="filter-button" type="button" data-filter="strategy" aria-pressed="false">Strategy</button>
+          <button class="filter-button" type="button" data-filter="simulation" aria-pressed="false">Simulation</button>
         </div>
-        <p class="filter-status" id="filter-status" aria-live="polite">Showing all 5 games</p>
+        <p class="filter-status" id="filter-status" aria-live="polite">Showing all 6 games</p>
       </div>
 
       <div class="arcade-controls reveal" aria-label="Find a game">
@@ -392,6 +393,50 @@
               <span class="like-count" aria-hidden="true">—</span>
             </button>
             <button class="card-feedback" type="button" data-game-feedback="godot-kart-racing" aria-label="Give feedback on Godot Kart Racing">
+              <svg aria-hidden="true"><use href="#icon-message"/></svg>
+              <span>Feedback</span>
+            </button>
+            <button class="favorite-button" type="button" data-favorite="" aria-pressed="false" aria-label="Save this game to My shelf"><svg aria-hidden="true"><use href="#icon-bookmark"/></svg><span>Save</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="simulation" data-game-slug="abyss" data-game-name="ABYSS" data-game-repo="sim-abyss-web" data-game-tags="underwater ocean dive coral reef simulation exploration wildlife expedition" data-game-emoji="🌊" data-game-color="teal">
+          <a class="project-link" href="https://nomoshkar.github.io/sim-abyss-web/" target="_blank" rel="noopener noreferrer">
+            <div class="project-visual visual-abyss">
+              <span class="genre-tag">SIMULATION</span>
+              <span class="visual-play">PLAY NOW <svg aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></span>
+              <svg class="thumb-svg" viewBox="0 0 640 420" aria-hidden="true">
+                <defs><linearGradient id="abyss-water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2e7f9e"/><stop offset=".5" stop-color="#0d4a63"/><stop offset="1" stop-color="#041c29"/></linearGradient><radialGradient id="abyss-glow" cx=".5" cy="0" r=".9"><stop stop-color="#bfeef5" stop-opacity=".5"/><stop offset="1" stop-color="#bfeef5" stop-opacity="0"/></radialGradient></defs>
+                <rect width="640" height="420" fill="url(#abyss-water)"/>
+                <rect width="640" height="240" fill="url(#abyss-glow)"/>
+                <g fill="#dff6fa" opacity=".13"><path d="M180 0 252 0 192 262 128 262Z"/><path d="M322 0 372 0 342 302 290 302Z"/><path d="M462 0 522 0 502 242 442 242Z"/></g>
+                <path d="M486 420 534 128 640 64 640 420Z" fill="#05222f" opacity=".85"/>
+                <path d="M0 332c90-26 180-10 260 6s170 14 250 4 100-14 130-24v102H0Z" fill="#6d5f43"/>
+                <path d="M0 354c110-18 220-6 330 4s210 10 310-2v64H0Z" fill="#4c4028"/>
+                <g stroke="#4d8f57" stroke-width="9" fill="none" stroke-linecap="round"><path d="M52 356c-8-52 10-84 2-128"/><path d="M84 358c10-46-2-78 6-116"/><path d="M116 360c-6-40 8-66 2-100"/></g>
+                <g stroke="#e08a4c" stroke-width="7" fill="none" stroke-linecap="round"><path d="M196 356v-40M196 332l-20-17M196 326l18-19M176 315l-9-15M214 307l11-17"/></g>
+                <g stroke="#c66a8a" stroke-width="3" fill="none"><path d="M452 362a52 52 0 0 1 104 0"/><path d="M504 362V314M470 360l34-44M538 360l-34-44M486 356l18-34M522 356l-18-34"/></g>
+                <g fill="#b3804a"><ellipse cx="292" cy="358" rx="42" ry="16"/><ellipse cx="322" cy="350" rx="24" ry="12"/><ellipse cx="270" cy="350" rx="20" ry="10"/></g>
+                <g class="abyss-fish"><g transform="translate(150 150)"><path d="M0 0c16-8 34-8 50 0-16 8-34 8-50 0Z" fill="#9fd8e8"/><path d="M50 0l14-8v16Z" fill="#9fd8e8"/><circle cx="10" cy="-1" r="2" fill="#041c29"/></g></g>
+                <g class="abyss-fish f2"><g transform="translate(250 196) scale(.8)"><path d="M0 0c16-8 34-8 50 0-16 8-34 8-50 0Z" fill="#ffd98a"/><path d="M50 0l14-8v16Z" fill="#ffd98a"/></g></g>
+                <g class="abyss-fish f3"><g transform="translate(360 132) scale(.65)"><path d="M0 0c16-8 34-8 50 0-16 8-34 8-50 0Z" fill="#bfe6f2"/><path d="M50 0l14-8v16Z" fill="#bfe6f2"/></g></g>
+                <g transform="translate(470 238)"><path d="M0 0c34-17 74-17 108 0-34 17-74 17-108 0Z" fill="#06202e"/><path d="M108 0l24-14v28Z" fill="#06202e"/><path d="M40-6c14 4 30 4 48 0" stroke="#2e7f9e" stroke-width="3" fill="none"/></g>
+                <g fill="none" stroke="#dff6fa"><circle class="abyss-bubble" cx="210" cy="300" r="4"/><circle class="abyss-bubble b2" cx="238" cy="322" r="3"/><circle class="abyss-bubble b3" cx="420" cy="300" r="5"/><circle class="abyss-bubble b4" cx="448" cy="330" r="3"/></g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row"><h3>ABYSS</h3><span class="card-arrow"><svg aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></span></div>
+              <p>Dive a seamless 2 km ocean — guided First Expedition from coral gardens to the abyss, with up to 100,000 GPU fish.</p>
+              <div class="project-meta"><span>THE OPEN OCEAN</span><span>KEYS + MOUSE</span></div>
+              <div class="repo-update" data-repo-updated><svg aria-hidden="true"><use href="#icon-clock"/></svg><span>Last updated <time data-updated-time>Checking public repo…</time></span></div>
+            </div>
+          </a>
+          <div class="card-tools">
+            <button class="like-button" type="button" data-like="abyss" aria-pressed="false" aria-label="Like ABYSS">
+              <svg aria-hidden="true"><use href="#icon-heart"/></svg>
+              <span class="like-count" aria-hidden="true">—</span>
+            </button>
+            <button class="card-feedback" type="button" data-game-feedback="abyss" aria-label="Give feedback on ABYSS">
               <svg aria-hidden="true"><use href="#icon-message"/></svg>
               <span>Feedback</span>
             </button>

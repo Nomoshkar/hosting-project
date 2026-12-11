@@ -12,6 +12,7 @@ A small, whimsical portfolio for Soumik Ghose's browser games and experiments. B
 - **Neon Kart Racer**: https://nomoshkar.github.io/kart-track-racing-web/
 - **Godot Kart Racing**: https://nomoshkar.github.io/kart-racing-gadot-web/
 - **Meridian (NLP hackathon)**: https://nomoshkar.github.io/NLP_hackathon/
+- **ABYSS**: https://nomoshkar.github.io/sim-abyss-web/
 
 ## Supabase interactions
 

@@ -53,8 +53,8 @@ values
   (
     'abyss',
     'ABYSS',
-    'Dive a seamless 2 km ocean right here — guided expeditions from coral gardens to the abyss, with up to 100,000 GPU fish.',
-    'https://nomoshkar.github.io/hosting-project/abyss/',
+    'Dive a seamless 2 km ocean — guided expeditions from coral gardens to the abyss, with up to 100,000 GPU fish.',
+    'https://nomoshkar.github.io/sim-abyss-web/',
     'other',
     6,
     true
